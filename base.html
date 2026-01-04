@@ -1,0 +1,80 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>Update final</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<div class="header">
+  <h2>Product Management System</h2>
+  <button id="openModalBtn" class="add-btn">+ Add Product</button>
+</div>
+
+<div class="productSearch">
+  <input type="text" id="searchInput" placeholder="Search Product by name">
+
+  <div class="toggle-btns">
+    <button id="listBtn">List View</button>
+    <button id="gridBtn" class="active">Grid View</button>  
+  </div>
+</div>
+
+<!-- LIST VIEW -->
+<table id="listView" class="hidden">
+  <thead>
+    <tr>
+      <th>Name</th>
+      <th>Category</th>
+      <th>Price</th>
+      <th>Stock</th>
+      <th>Action</th>
+    </tr>
+  </thead>
+  <tbody id="listBody"></tbody>
+</table>
+
+<!-- GRID VIEW -->
+<div id="gridView" class="card-container"></div>
+
+<!-- MODAL -->
+<div class="modal-overlay" id="modalOverlay">
+  <div class="modal">
+     <div class="modalHeader">
+        <h3 id="modalTitle">Add Product</h3>
+        <span class="close-btn" id="closeModalBtn">&times;</span>
+    </div>
+
+    <form id="productForm">
+      <input type="hidden" id="editIndex">
+
+      <label>Name</label>
+      <input type="text" id="productName">
+      <span class="error" id="nameError"></span>
+
+      <label>Category</label>
+      <input type="text" id="category">
+      <span class="error" id="categoryError"></span>
+
+      <label>Price</label>
+      <input type="number" id="price">
+      <span class="error" id="priceError"></span>
+
+      <label>Stock</label>
+      <input type="number" id="stock">
+
+      <label>Description</label>
+      <textarea id="description"></textarea>
+
+      <div class="savebtn">
+        <button type="submit" class="primary-btn">Save</button>
+      </div>
+      <button type="button" id="deleteBtn" class="danger-btn hidden">Delete</button>
+    </form>
+  </div>
+</div>
+
+<script src="script.js"></script>
+</body>
+</html>
